@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>레벨테스트 상담 체크리스트</title>
-<meta name="claude:search" content="수학학원 레벨테스트와 상담 때 쓰는 모바일 체크리스트. 질문을 체크하고 답을 메모하며, 반 위치와 진도를 입력하면 판단 기준을 보여 준다. 노란색 머리띠와 도형 그림이 있는 한 페이지 문서.">
+<meta name="claude:search" content="수학학원 레벨테스트와 상담 때 쓰는 모바일 체크리스트. 질문을 체크하고 답을 메모하며, 반 위치, 진도, 비용을 입력하면 판단 기준과 합계를 보여 준다. 1년 진도 계획도 있다. 노란색 머리띠와 도형 그림이 있는 한 페이지 문서.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
@@ -38,6 +38,8 @@ textarea{resize:vertical;display:block}
 output{display:block;background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px}
 .hot{color:var(--hot);font-weight:800}
+dl{margin:0 0 12px}dl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}dt{font-weight:800}dd{margin:0}dd small{display:block;color:var(--sub);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}.three .f{font-size:15px}
 button{font:inherit;font-weight:800;min-height:50px;width:100%;border-radius:10px;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer;margin-top:10px}
 #copy{background:#ffd02e;color:#1b1d24;border-color:#ffd02e}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
@@ -54,10 +56,19 @@ button{font:inherit;font-weight:800;min-height:50px;width:100%;border-radius:10p
 <div class="two"><label class="f">전체 반 수<input type="number" id="tot" min="1" inputmode="numeric"></label><label class="f">위에서 몇 번째<input type="number" id="rank" min="1" inputmode="numeric"></label></div>
 <output id="o1" for="tot rank"></output>
 <p class="sub">학원 공식 기준이 아닌 대략적인 구간입니다.</p>
-<h3>진도와 교재</h3><label class="f">이 반이 1월에 하는 것<select id="prog"><option value="">선택하세요</option><option>5-1, 개념·기본 교재</option><option>5-1, 응용·심화 교재</option><option>5-2 진도, 5-1 보완 있음</option><option>5-2 진도, 5-1 보완 없음</option></select></label>
+<h3>진도와 교재</h3><label class="f">이 반이 1월에 하는 것<select id="prog"><option value="">선택하세요</option><option>5-1, 개념·기본 교재</option><option>5-1, 응용·심화 교재</option><option>5-2 진도, 5-1 보완 있음</option><option>5-2 진도, 5-1 보완 없음</option><option>6-1 이상</option></select></label>
 <output id="o2" for="prog"></output>
 <p class="sub">교재 수준 참고: 기본은 개념+유형 라이트, 응용은 디딤돌 기본+응용, 심화는 최상위 수학·최고수준. 자체 교재면 몇 장 보여달라고 하세요.</p>
 <h3>어디서 틀렸나</h3><ul><li><strong>계산·기본 문제:</strong> 5-1 기본을 다지는 반도 괜찮아요.</li><li><strong>문장제·응용:</strong> 5-1 응용·심화 반이 잘 맞아요.</li><li><strong>응용까지 대부분 맞음:</strong> 5-2 진도 반도 가능해요.</li></ul></section>
+<section><h2>1~2월은 5-1을 다지고, 3월부터 5-2</h2><p class="sub">한 학기 선행을 유지하면서 심화도 챙기는 흐름이에요. 반 진도가 똑같지 않아도 5-1 응용을 언제 하는지만 분명하면 됩니다.</p>
+<dl><div><dt>1월 초~중순</dt><dd>5-1 6단원 마무리<small>학교: 방학 전후</small></dd></div><div><dt>1월 중순~2월</dt><dd><strong>5-1 응용, 잘 되면 심화</strong><small>학교: 겨울방학</small></dd></div><div><dt>3~6월</dt><dd>5-2 개념 + 응용<small>학교: 5-1</small></dd></div><div><dt>7~8월</dt><dd>5-2 심화, 6-1 시작<small>학교: 여름방학</small></dd></div><div><dt>9~12월</dt><dd>6-1 개념 + 응용<small>학교: 5-2</small></dd></div></dl>
+<h3>5-1에서 특히 다질 단원</h3><ul><li><strong>약수와 배수, 약분과 통분, 분수의 덧셈과 뺄셈:</strong> 서로 이어져 있고 이후 분수 계산의 바탕이 돼요.</li><li><strong>다각형의 둘레와 넓이:</strong> 공식이 나오는 이유와 도형을 나누는 방법까지 익혀요.</li></ul>
+<h3>5-2로 넘어가도 되는 기준</h3><ul><li>디딤돌 기본+응용의 응용 문제를 처음 풀 때 70~80% 이상 맞힌다</li><li>틀린 문제를 며칠 뒤 혼자 다시 풀 수 있다</li><li>왜 통분하는지 설명할 수 있다</li></ul><p class="sub">정답률은 대략적인 기준이에요. 심화 문제는 절반쯤만 풀려도 괜찮아요.</p></section>
+<section><h2>예상 비용은 한 달 34만~41만 원</h2><p class="sub">셔틀비와 방학 특강비는 뺀 금액이에요. 수강료는 학원 정보 사이트에 올라온 값이라 실제와 다를 수 있으니 상담 때 확인하세요.</p>
+<dl><div><dt>늘푸른</dt><dd>월 33만~37만 5천 원<small>초등 고학년 주 3회. 수업 시간에 따라 다름</small></dd></div><div><dt>청어람</dt><dd>월 34만~38만 원<small>초등 주 3회 145분. 38만 원은 월 2회 80분 추가</small></dd></div><div><dt>교재비</dt><dd>월평균 1만~3만 원<small>자료를 찾지 못해 어림잡은 값</small></dd></div><div><dt>레벨테스트</dt><dd>1만 원 안팎<small>오래된 글 기준</small></dd></div><div><dt>셔틀·특강</dt><dd>학원에 확인</dd></div></dl>
+<h3>들은 금액으로 계산하기</h3><p class="sub">만 원 단위로 넣으세요. 예: 35만 원이면 35</p>
+<div class="three"><label class="f">월 수강료<input type="number" id="fee" min="0" step="0.1" inputmode="decimal"></label><label class="f">월 교재비<input type="number" id="book" min="0" step="0.1" inputmode="decimal"></label><label class="f">월 셔틀비<input type="number" id="bus" min="0" step="0.1" inputmode="decimal"></label></div>
+<output id="o3" for="fee book bus"></output></section>
 <section><h2>등록할까, 보류할까</h2><p class="hot">그 자리에서 등록하지 말고, 아이와 이야기한 뒤 하루 이틀 안에 정하세요.</p>
 <h3>등록해도 좋아요</h3><ul><li>5-1을 응용 이상으로 다뤄준다</li><li>6단원을 수업에서 짚어준다</li><li>숙제가 감당할 만하다</li></ul>
 <h3>보류하세요</h3><ul><li>5-2부터 바로 나가면서 5-1을 보완할 계획이 없다</li></ul>
@@ -76,27 +87,30 @@ const L=[
 ['b','꼭 물어볼 7가지','답을 들으면 바로 적어두세요.',1,[
 ['b1','결과','어느 단원, 어떤 유형에서 틀렸나요? 계산 실수인가요, 응용이 약한가요?'],
 ['b2','반 위치','전체 몇 개 반 중 위에서 몇 번째인가요?'],
-['b3','진도와 교재','1월에 몇 학기 몇 단원을 하나요? 교재를 볼 수 있을까요? 5학년 1년 동안 어디까지 나가나요?'],
+['b3','진도와 교재','1월에 몇 학기 몇 단원을 하나요? 교재를 볼 수 있을까요? 5-1 응용이나 심화를 다루나요? 5-2는 언제 시작하나요? 5학년 1년 동안 어디까지 나가나요?'],
 ['b4','6단원','못 끝낸 부분은 수업에서 다루나요, 집에서 채워야 하나요?'],
 ['b5','숙제와 재시험','하루 몇 분 분량인가요? 재시험을 보면 몇 시에 끝나나요?'],
 ['b6','승급','다음 반 이동은 언제이고 기준은 무엇인가요?'],
 ['c2','시간과 셔틀','수업 요일과 시간, 감일동 셔틀이 있나요?']]],
 ['c','시간이 되면 물어볼 것','',1,[
 ['c1','수업 관리','한 반 인원과 담임 선생님, 오답과 풀이과정은 누가 봐주나요?'],
-['c3','비용','수강료, 교재비, 환불 기준은요?'],
-['c4','자리와 시작일','이 자리를 언제까지 잡아둘 수 있나요? 1월 중순에 시작해도 되나요?']]],
+['c3','비용','월 수강료에 교재비와 셔틀비가 포함되나요? 방학 특강비와 환불 기준은요?'],
+['c4','자리와 시작일','이 자리를 언제까지 잡아둘 수 있나요? 1월 중순에 시작해도 되나요?'],
+['c5','배정이 안 되면','이유가 점수, 정원, 진도 중 무엇인가요? 대기나 재시험은 언제 가능한가요?']]],
 ['d','끝나고 아이에게','',1,[
 ['d1','시험 느낌','“시험은 어땠어? 처음 보는 문제가 많았어?”'],
 ['d2','아이 마음','“여기 다녀보고 싶어?”']]]];
 $('lists').innerHTML=L.map(([,t,s,n,q])=>`<section><h2>${t}</h2>${s?`<p class="sub">${s}</p>`:''}${q.map(([i,h,x])=>`<div class="it"><label><input type="checkbox" id="${i}"><span><strong>${h}</strong>${x}</span></label>${n?`<textarea id="${i}n" rows="2" aria-label="${h} 메모" placeholder="메모"></textarea>`:''}</div>`).join('')}</section>`).join('');
 const F=[...document.querySelectorAll('input,select,textarea:not(#out)')],C=F.filter(e=>e.type=='checkbox');
 const get=()=>Object.fromEntries(F.map(e=>[e.id,e.type=='checkbox'?e.checked:e.value]));
-const P={'5-1, 개념·기본 교재':'단순 반복일 수 있어 신중히. 기본 문제에서 많이 틀렸다면 괜찮아요.','5-1, 응용·심화 교재':'추천. 같은 단원을 더 깊게 다뤄서 지금 상황에 잘 맞아요.','5-2 진도, 5-1 보완 있음':'가능. 5-1 심화를 언제, 어떻게 하는지 확인하세요.','5-2 진도, 5-1 보완 없음':'보류. 5-1에 빈틈이 생길 수 있어요.'};
+const P={'5-1, 개념·기본 교재':'신중히. 단순 반복일 수 있어요. 응용까지 빠르게 이어지거나 기본 문제에서 많이 틀렸다면 괜찮아요.','5-1, 응용·심화 교재':'가장 좋음. 같은 단원을 더 깊게 다뤄서 지금 상황에 잘 맞아요.','5-2 진도, 5-1 보완 있음':'좋음. 5-1 심화를 언제 하는지와 숙제량을 확인하세요.','5-2 진도, 5-1 보완 없음':'보류. 집에서 5-1 응용을 따로 할 수 있을 때만 괜찮아요.','6-1 이상':'지금은 권하지 않아요. 5-1 응용부터 다지는 편이 좋아요.'};
 function draw(){
 const n=C.filter(e=>e.checked).length;$('cnt').textContent=`${C.length}개 중 ${n}개 확인`;$('fill').style.width=n/C.length*100+'%';
 const t=+$('tot').value,r=+$('rank').value,p=Math.round(r/t*100);
 $('o1').textContent=!t||!r?'두 숫자를 넣으면 반 위치가 나와요.':r>t||r<1||t<1?'숫자를 다시 확인해 주세요.':`위에서 ${p}% 위치 · `+(r/t<=.3?'상위 반':r/t<=.6?'중상위~중위 반':'기대보다 낮은 반. 진도와 교재가 맞으면 등록하고 승급을 목표로 해도 좋아요.');
-$('o2').textContent=P[$('prog').value]||'선택하면 판단이 나와요.'}
+$('o2').textContent=P[$('prog').value]||'선택하면 판단이 나와요.';
+const m=['fee','book','bus'].reduce((a,i)=>a+(+$(i).value||0),0),w=v=>(Math.round(v*10)/10).toLocaleString('ko-KR');
+$('o3').textContent=+$('fee').value>0?`한 달 ${w(m)}만 원 · 1년 ${w(m*12)}만 원`:'월 수강료를 넣으면 합계가 나와요.'}
 function put(d){for(const e of F)if(d&&e.id in d)e.type=='checkbox'?e.checked=d[e.id]:e.value=d[e.id];draw()}
 function save(){try{localStorage.setItem(K,JSON.stringify(get()))}catch{$('save').textContent='이 화면에서는 저장이 되지 않습니다. 닫기 전에 아래 버튼으로 복사하세요.'}}
 let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch{}
@@ -104,7 +118,7 @@ put(s);save();
 const h=window.claude?.hot;h?.snapshot?.(get);h?.ready?.(d=>{if(d&&'a1' in d)put(d)});
 for(const v of['input','change'])document.addEventListener(v,e=>{if(F.includes(e.target)){draw();save()}});
 $('copy').onclick=async()=>{
-const x=['레벨테스트 상담 기록',...L.flatMap(([,t,,n,q])=>['',`[${t}]`,...q.map(([i,k])=>`${$(i).checked?'✓':'□'} ${k}${n&&$(i+'n').value?': '+$(i+'n').value:''}`)]),'','[판단]','반 위치: '+($('tot').value&&$('rank').value?`${$('tot').value}개 반 중 ${$('rank').value}번째, ${$('o1').textContent}`:'미입력'),'진도와 교재: '+($('prog').value?`${$('prog').value}. ${$('o2').textContent}`:'미입력')].join('\n');
+const x=['레벨테스트 상담 기록',...L.flatMap(([,t,,n,q])=>['',`[${t}]`,...q.map(([i,k])=>`${$(i).checked?'✓':'□'} ${k}${n&&$(i+'n').value?': '+$(i+'n').value:''}`)]),'','[판단]','반 위치: '+($('tot').value&&$('rank').value?`${$('tot').value}개 반 중 ${$('rank').value}번째, ${$('o1').textContent}`:'미입력'),'진도와 교재: '+($('prog').value?`${$('prog').value}. ${$('o2').textContent}`:'미입력'),'비용: '+(+$('fee').value>0?$('o3').textContent:'미입력')].join('\n');
 try{await navigator.clipboard.writeText(x);$('msg').textContent='복사했습니다.'}catch{$('out').hidden=false;$('out').value=x;$('out').select();$('msg').textContent='자동 복사가 안 됩니다. 아래 글을 길게 눌러 복사하세요.'}};
 let arm=0;$('reset').onclick=()=>{if(!arm){arm=1;$('reset').textContent='한 번 더 누르면 지워집니다';setTimeout(()=>{arm=0;$('reset').textContent='모두 지우기'},4000);return}
 F.forEach(e=>e.type=='checkbox'?e.checked=false:e.value='');draw();save();arm=0;$('reset').textContent='모두 지우기';$('msg').textContent='지웠습니다.'};
